@@ -104,7 +104,7 @@ for(const edition of ['release','previous']){
  for(const k of Object.keys(controls))delete controls[k];
 }
 controls['#wins']={value:0};controls['#shiny-output']={};vm.runInContext('calculators()',context);assert(controls['#shiny-output'].textContent.includes('2.08%'));
-nodes['#search'].value='珊瑚间的光点';vm.runInContext('render()',context);
+nodes['#search'].value='Lights in the Coral';vm.runInContext('render()',context);
 assert(nodes['#content'].innerHTML.includes('#fieldwork/9')&&!nodes['#content'].innerHTML.includes('灯笼鱼'),'Clue search must not reveal answers');
 nodes['#search'].value='<img src=x onerror=alert(1)>';vm.runInContext('render()',context);assert(!nodes['#content'].innerHTML.includes('<img src=x'));
 console.log(JSON.stringify({passed:true,pages:checks,editions:2,calculators:true,links:true,escapedSearch:true}));
