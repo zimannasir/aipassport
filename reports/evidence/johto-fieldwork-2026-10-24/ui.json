@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "native_build": "013fd59de6bbe4bdb19d",
+  "native_build": "e6ae07ccbe3e1caadff6",
   "pixel_checks": 976,
   "sites": 17,
   "scope": "production C pages + host world adapter; transactions separately tested; no hardware FPS claim"
