@@ -63,7 +63,11 @@ int main(void){
  scan_pacing_t p={0};assert(scan_pacing_next(&p,true,true)==30000);assert(scan_pacing_next(&p,true,true)==30000);assert(scan_pacing_next(&p,true,true)==60000);
  for(int i=0;i<500;i++)assert(scan_pacing_next(&p,true,true)==60000);
  assert(scan_pacing_next(&p,true,false)==30000&&!p.stable);p.stable=3;assert(scan_pacing_next(&p,false,true)==30000&&!p.stable);
- puts("{\"sound_cycles\":10,\"blocks_while_idle\":true,\"screen_off_alert_resleeps\":true,\"mute_wake\":true,\"move_cry_wake\":true,\"scan_backoff_cap_ms\":60000}");
+ {int64_t L=SCAN_SCREEN_OFF_LIMIT_US;assert(L==900000000LL);
+  assert(!scan_pacing_idle_limit_reached(0,L*10));/* screen on never limits */
+  assert(!scan_pacing_idle_limit_reached(1000,1000+L-1));assert(scan_pacing_idle_limit_reached(1000,1000+L));
+  assert(scan_pacing_idle_limit_reached(1000,1000+L*3));assert(!scan_pacing_idle_limit_reached(1000,500));}
+ puts("{\"sound_cycles\":10,\"blocks_while_idle\":true,\"screen_off_alert_resleeps\":true,\"mute_wake\":true,\"move_cry_wake\":true,\"scan_backoff_cap_ms\":60000,\"scan_screen_off_limit_ms\":900000}");
 }
 '''
 with tempfile.TemporaryDirectory(prefix='pw-worker-') as d:

@@ -1438,6 +1438,7 @@ static void world_task(void *arg)
     scan_pacing_t pacing = {0};
 #ifndef HOST_BUILD
     bool was_off = false;
+    int64_t off_since_us = 0;
 #endif
 
     for (;;) {
@@ -1460,7 +1461,11 @@ static void world_task(void *arg)
         bool scan_allowed=wifi_time_scan_allowed();
         bool off=screen_idle_is_off();
         if(was_off && !off) {next_scan=0;pacing.stable=0;}
+        if(off && !was_off) off_since_us=now>0?now:1;
+        else if(!off) off_since_us=0;
         was_off=off;
+        // Long idle with the screen off: skip scans until the next wake (see scan_pacing.h).
+        if(scan_pacing_idle_limit_reached(off_since_us,now)) scan_allowed=false;
 #else
         bool scan_allowed=true;
         bool off=false;
